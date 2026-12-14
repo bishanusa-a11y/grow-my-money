@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif;background:#0A0A0A}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.GMM_STATIC = true; window.GMM_BUILD = "2026-11-25.1";
+<script>window.GMM_STATIC = true; window.GMM_BUILD = "2026-12-14.1";
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});</script>
 </head>
@@ -1664,7 +1664,9 @@ function setupBackup(){
     const want=()=>{const v=macNorm(inp.value); if(v===null) macStatus('That address does not look right.'); return v};
     $('#bk-mac-save').onclick=async()=>{
       const u=want(); if(u===null) return;
-      if(!u){macSet('gmm-mac',null);macSet('gmm-mac-pending',null);macStatus('Mac backup is off.');return}
+      if(!u){
+        if(!macUrl()){macStatus('Paste the Mac backup address in the box above first, then tap Save to Mac now.');inp.focus();return}
+        macSet('gmm-mac',null);macSet('gmm-mac-pending',null);macStatus('Mac backup turned off.');return}
       if(!S()){macStatus('Nothing to save yet. Use Restore from Mac.');return}
       macStatus('Saving…');
       if(u!==macUrl()&&!okReplace){
